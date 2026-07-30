@@ -47,8 +47,8 @@ const sectionStyles = `
     min-height: 2.3rem;
     padding: 0.45rem 0.9rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(170, 191, 213, 0.5);
-    background: rgba(235, 242, 250, 0.84);
+    border: 1px solid rgba(213, 218, 222, 0.5);
+    background: rgba(255, 255, 255, 0.84);
     color: var(--color-primary-hover);
     font-size: 0.92rem;
     font-weight: 700;
@@ -58,8 +58,8 @@ const sectionStyles = `
   .pathway-start-here-note {
     padding: 1.1rem 1.2rem;
     border-radius: var(--radius-md);
-    border: 1px solid rgba(170, 191, 213, 0.48);
-    background: rgba(220, 234, 251, 0.42);
+    border: 1px solid rgba(213, 218, 222, 0.48);
+    background: rgba(240, 242, 244, 0.42);
   }
 
   .pathway-start-here-note-text {

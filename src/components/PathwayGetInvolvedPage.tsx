@@ -1,4 +1,5 @@
 import { ActionButton, Badge } from "./PathwayDesignFoundation";
+import { PathwayContactForm } from "./PathwayContactForm";
 import { PathwaySiteShell } from "./PathwaySiteShell";
 import { PATHWAY_GET_INVOLVED_ROUTES } from "../pathwayRoutes";
 
@@ -73,11 +74,11 @@ const pageStyles = `
     min-height: 15.5rem;
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }
@@ -119,9 +120,9 @@ const pageStyles = `
     min-height: 5rem;
     padding: 1rem;
     border-radius: calc(var(--radius-md) - 4px);
-    border: 1px solid rgba(170, 191, 213, 0.44);
+    border: 1px solid rgba(213, 218, 222, 0.44);
     background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 14px 28px rgba(16, 45, 74, 0.06);
+    box-shadow: 0 14px 28px rgba(0, 58, 93, 0.06);
     color: var(--color-heading);
     font-family: var(--font-display);
     font-size: 1.1rem;
@@ -133,10 +134,10 @@ const pageStyles = `
   .pathway-involved-page-closing {
     padding: clamp(1.5rem, 4vw, 2.25rem);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(170, 191, 213, 0.5);
+    border: 1px solid rgba(213, 218, 222, 0.5);
     background: linear-gradient(
       180deg,
-      rgba(239, 246, 253, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 0%,
       rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
@@ -251,6 +252,13 @@ export function PathwayGetInvolvedPage() {
           </div>
         </div>
       </section>
+
+      <PathwayContactForm
+        defaultTopic="Volunteering"
+        eyebrow="Get in touch"
+        heading="Volunteer, partner, or donate"
+        intro="Tell us how you would like to help and we will follow up. Volunteers, community partners, and donors all reach us through this form."
+      />
 
       <section className="section-space">
         <div className="pathway-involved-page-closing">

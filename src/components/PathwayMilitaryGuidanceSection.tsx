@@ -18,10 +18,10 @@ const militaryGroups: MilitaryGroup[] = [
     featured: true,
     resources: [
       {
-        title: "Today’s Military",
+        title: "Joining the Military",
         description:
-          "Explore military careers, benefits, and pathways.",
-        href: "https://www.todaysmilitary.com/",
+          "Official government guide to requirements, branches, and how enlisting works.",
+        href: "https://www.usa.gov/military-requirements",
       },
       {
         title: "ASVAB",
@@ -85,13 +85,13 @@ const militaryGroups: MilitaryGroup[] = [
         title: "Navy Reserve",
         description:
           "Explore part-time service options.",
-        href: "https://www.navyreserve.navy.mil/",
+        href: "https://www.navy.com/joining/ways-to-join/reserve",
       },
       {
         title: "ROTC Programs",
         description:
           "Train to become an officer while in college.",
-        href: "https://www.todaysmilitary.com/education-training/rotc-programs",
+        href: "https://www.military.com/rotc",
       },
     ],
   },
@@ -108,23 +108,23 @@ const sectionStyles = `
     gap: var(--space-5);
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }
 
   .pathway-military-group-featured {
-    border-color: rgba(117, 156, 198, 0.58);
+    border-color: rgba(154, 165, 173, 0.58);
     background: linear-gradient(
       180deg,
-      rgba(237, 245, 253, 0.98) 0%,
+      rgba(255, 255, 255, 0.98) 0%,
       rgba(255, 255, 255, 0.99) 100%
     );
-    box-shadow: 0 22px 42px rgba(31, 102, 191, 0.1);
+    box-shadow: 0 22px 42px rgba(0, 113, 188, 0.1);
   }
 
   .pathway-military-group-head {
@@ -174,7 +174,7 @@ const sectionStyles = `
     gap: var(--space-4);
     padding: 1rem;
     border-radius: calc(var(--radius-md) - 6px);
-    border: 1px solid rgba(170, 191, 213, 0.44);
+    border: 1px solid rgba(213, 218, 222, 0.44);
     background: rgba(255, 255, 255, 0.94);
   }
 

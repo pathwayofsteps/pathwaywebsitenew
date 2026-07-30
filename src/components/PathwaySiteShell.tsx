@@ -12,6 +12,7 @@ import {
   TextLink,
 } from "./PathwayDesignFoundation";
 import { PATHWAY_ROUTES, normalizePathname } from "../pathwayRoutes";
+import { PATHWAY_CONTACT_EMAIL, PATHWAY_INSTAGRAM } from "../pathwayContact";
 
 const navigationItems = [
   { label: "Start Here", href: PATHWAY_ROUTES.startHere },
@@ -88,8 +89,8 @@ function PathwayWordmark() {
         P
       </span>
       <span className="shell-wordmark-copy">
-        <span className="heading-md shell-wordmark-title">Pathway</span>
-        <span className="body-sm shell-wordmark-tagline">
+        <span className="shell-wordmark-title">Pathway</span>
+        <span className="shell-wordmark-tagline">
           Steady support through life transitions
         </span>
       </span>
@@ -97,12 +98,25 @@ function PathwayWordmark() {
   );
 }
 
+function UtilityActions() {
+  return (
+    <div className="shell-utility-actions">
+      <ActionButton href={PATHWAY_ROUTES.resources} variant="secondary">
+        Find Resources
+      </ActionButton>
+      <ActionButton href={PATHWAY_ROUTES.startHere} className="btn-accent">
+        Get Help Now
+      </ActionButton>
+    </div>
+  );
+}
+
 function DesktopNavigation() {
   const currentPath = getCurrentPathname();
 
   return (
-    <nav aria-label="Primary">
-      <ul className="shell-nav-list">
+    <nav aria-label="Primary" className="shell-navbar">
+      <ul className="shell-nav-list shell-navbar-inner">
         {navigationItems.map((item) => (
           <li key={item.label}>
             <PathwayLink
@@ -136,22 +150,33 @@ function MobileNavigation({
   const currentPath = getCurrentPathname();
 
   return (
-    <div className="stack-md">
+    <div>
       <div className="shell-mobile-top">
         <PathwayWordmark />
-        <ActionButton
-          aria-controls="pathway-mobile-nav"
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={onToggle}
-          variant="secondary"
-        >
-          {isOpen ? "Close" : "Menu"}
-        </ActionButton>
+        <div className="shell-utility-actions">
+          <ActionButton href={PATHWAY_ROUTES.startHere} className="btn-accent">
+            Get Help
+          </ActionButton>
+          <ActionButton
+            aria-controls="pathway-mobile-nav"
+            aria-expanded={isOpen}
+            aria-label={
+              isOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            onClick={onToggle}
+            variant="secondary"
+          >
+            {isOpen ? "Close" : "Menu"}
+          </ActionButton>
+        </div>
       </div>
 
       {isOpen ? (
-        <nav id="pathway-mobile-nav" aria-label="Mobile primary">
+        <nav
+          id="pathway-mobile-nav"
+          aria-label="Mobile primary"
+          className="shell-navbar"
+        >
           <ul className="shell-mobile-list">
             {navigationItems.map((item) => (
               <li key={item.label}>
@@ -186,24 +211,25 @@ function Header({ isMobile }: { isMobile: boolean }) {
   }, [isMobile]);
 
   return (
-    <header className="section-space shell-header">
+    <header className="shell-header">
       <a href="#main-content" className="shell-skip-link">
         Skip to main content
       </a>
-      <div className="section-panel shell-header-bar">
-        {isMobile ? (
-          <MobileNavigation
-            isOpen={isMenuOpen}
-            onNavigate={() => setIsMenuOpen(false)}
-            onToggle={() => setIsMenuOpen((open) => !open)}
-          />
-        ) : (
-          <div className="shell-header-desktop">
+      {isMobile ? (
+        <MobileNavigation
+          isOpen={isMenuOpen}
+          onNavigate={() => setIsMenuOpen(false)}
+          onToggle={() => setIsMenuOpen((open) => !open)}
+        />
+      ) : (
+        <>
+          <div className="shell-utility">
             <PathwayWordmark />
-            <DesktopNavigation />
+            <UtilityActions />
           </div>
-        )}
-      </div>
+          <DesktopNavigation />
+        </>
+      )}
     </header>
   );
 }
@@ -212,8 +238,8 @@ function Footer({ isMobile }: { isMobile: boolean }) {
   const currentPath = getCurrentPathname();
 
   return (
-    <footer className="section-space">
-      <div className="section-panel shell-footer-panel">
+    <footer className="shell-footer">
+      <div className="shell-footer-panel">
         <div className={cx("shell-footer-grid", isMobile && "shell-footer-grid-mobile")}>
           <div className="shell-footer-group">
             <p className="eyebrow">Mission</p>
@@ -229,14 +255,13 @@ function Footer({ isMobile }: { isMobile: boolean }) {
 
           <div className="shell-footer-group">
             <p className="eyebrow">Contact</p>
-            <TextLink href="mailto:duncancmacmillan999@gmail.com">
-              duncancmacmillan999@gmail.com
+            <TextLink href={`${PATHWAY_ROUTES.startHere}#contact`}>
+              Send us a message
             </TextLink>
-            <TextLink
-              href="https://instagram.com/pathwayofsteps"
-              rel="noreferrer"
-              target="_blank"
-            >
+            <TextLink href={`mailto:${PATHWAY_CONTACT_EMAIL}`}>
+              {PATHWAY_CONTACT_EMAIL}
+            </TextLink>
+            <TextLink href={PATHWAY_INSTAGRAM} rel="noreferrer" target="_blank">
               @pathwayofsteps
             </TextLink>
           </div>

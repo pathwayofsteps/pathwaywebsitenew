@@ -62,10 +62,10 @@ const collegeGroups: CollegeGroup[] = [
     title: "Additional Opportunities",
     resources: [
       {
-        title: "Going Merry",
+        title: "CareerOneStop Scholarship Finder",
         description:
-          "Search and apply for scholarships in one place.",
-        href: "https://www.goingmerry.com/",
+          "Free government database of over 8,000 scholarships, grants, and fellowships.",
+        href: "https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx",
       },
       {
         title: "Bold.org",
@@ -96,11 +96,11 @@ const sectionStyles = `
     gap: var(--space-5);
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }
@@ -119,7 +119,7 @@ const sectionStyles = `
     gap: var(--space-4);
     padding: 1rem;
     border-radius: calc(var(--radius-md) - 6px);
-    border: 1px solid rgba(170, 191, 213, 0.44);
+    border: 1px solid rgba(213, 218, 222, 0.44);
     background: rgba(255, 255, 255, 0.94);
   }
 

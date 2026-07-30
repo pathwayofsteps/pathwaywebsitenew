@@ -66,11 +66,11 @@ const pageStyles = `
     min-height: 15.5rem;
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }
@@ -91,10 +91,10 @@ const pageStyles = `
   .pathway-programs-closing {
     padding: clamp(1.5rem, 4vw, 2.25rem);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(170, 191, 213, 0.5);
+    border: 1px solid rgba(213, 218, 222, 0.5);
     background: linear-gradient(
       180deg,
-      rgba(239, 246, 253, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 0%,
       rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);

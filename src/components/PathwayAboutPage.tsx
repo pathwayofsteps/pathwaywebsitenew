@@ -1,11 +1,28 @@
-import { Badge } from "./PathwayDesignFoundation";
+import { Badge, PathwayLink } from "./PathwayDesignFoundation";
 import { PathwaySiteShell } from "./PathwaySiteShell";
+import { PATHWAY_ROUTES } from "../pathwayRoutes";
 
 const whatWeDoItems = [
-  "Connect people to trusted resources",
-  "Help guide decisions",
-  "Support life transitions",
-  "Provide mentorship and ongoing support",
+  {
+    label: "Connect people to trusted resources",
+    detail: "Housing, mental health, education, and career tools in one place.",
+    href: PATHWAY_ROUTES.resources,
+  },
+  {
+    label: "Help guide decisions",
+    detail: "An interview, an optional assessment, and orientation before you commit.",
+    href: PATHWAY_ROUTES.howItWorks,
+  },
+  {
+    label: "Support life transitions",
+    detail: "First apartments, bills, jobs, and the move into adulthood.",
+    href: PATHWAY_ROUTES.startHere,
+  },
+  {
+    label: "Provide mentorship and ongoing support",
+    detail: "Mentors and counselors who stay with you as your needs change.",
+    href: `${PATHWAY_ROUTES.howItWorks}#ongoing-support`,
+  },
 ];
 
 const pageStyles = `
@@ -39,15 +56,55 @@ const pageStyles = `
   }
 
   .pathway-about-item {
-    padding: 1rem 1.1rem;
-    border-radius: calc(var(--radius-md) - 4px);
-    border: 1px solid rgba(170, 191, 213, 0.44);
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 14px 28px rgba(16, 45, 74, 0.06);
+    display: grid;
+    gap: 0.3rem;
+    padding: 1rem 2.4rem 1.05rem 1.1rem;
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    background: #ffffff;
+    box-shadow: none;
     color: var(--color-heading);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .pathway-about-item::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    color: var(--color-primary);
+    font-size: 1.1rem;
+  }
+
+  .pathway-about-item:hover,
+  .pathway-about-item:focus-visible {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    border-left-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .pathway-about-item:hover::after,
+  .pathway-about-item:focus-visible::after {
+    color: #ffffff;
+  }
+
+  .pathway-about-item-detail {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
     line-height: 1.5;
+  }
+
+  .pathway-about-item:hover .pathway-about-item-detail,
+  .pathway-about-item:focus-visible .pathway-about-item-detail {
+    color: rgba(255, 255, 255, 0.85);
   }
 
   .pathway-about-approach {
@@ -57,10 +114,10 @@ const pageStyles = `
   .pathway-about-closing {
     padding: clamp(1.5rem, 4vw, 2.25rem);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(170, 191, 213, 0.5);
+    border: 1px solid rgba(213, 218, 222, 0.5);
     background: linear-gradient(
       180deg,
-      rgba(239, 246, 253, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 0%,
       rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
@@ -123,11 +180,18 @@ export function PathwayAboutPage() {
               <h2 className="heading-lg pathway-about-section-title">
                 What we do
               </h2>
-              <div className="pathway-about-list" aria-label="What Pathway does">
+              <div className="pathway-about-list">
                 {whatWeDoItems.map((item) => (
-                  <div key={item} className="pathway-about-item">
-                    {item}
-                  </div>
+                  <PathwayLink
+                    key={item.label}
+                    className="pathway-about-item"
+                    href={item.href}
+                  >
+                    <span>{item.label}</span>
+                    <span className="pathway-about-item-detail">
+                      {item.detail}
+                    </span>
+                  </PathwayLink>
                 ))}
               </div>
             </div>

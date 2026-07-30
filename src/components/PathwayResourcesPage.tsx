@@ -87,9 +87,9 @@ const pageStyles = `
     min-height: 3.9rem;
     padding: 1rem 1.25rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(170, 191, 213, 0.58);
+    border: 1px solid rgba(213, 218, 222, 0.58);
     background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 18px 36px rgba(16, 45, 74, 0.08);
+    box-shadow: 0 18px 36px rgba(0, 58, 93, 0.08);
     color: var(--color-heading);
     font: inherit;
     font-size: 1rem;
@@ -114,11 +114,11 @@ const pageStyles = `
     min-height: 15rem;
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }

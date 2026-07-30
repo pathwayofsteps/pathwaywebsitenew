@@ -110,7 +110,7 @@ export const pathwayTheme = {
 export function PathwayPage({ children }: { children: ReactNode }) {
   return (
     <div className="page-bg">
-      <div className="site-shell stack-xl">{children}</div>
+      <div className="site-shell">{children}</div>
     </div>
   );
 }

@@ -1,6 +1,57 @@
 import { Badge } from "./PathwayDesignFoundation";
+import { PathwayValueTiles, type PathwayValueTile } from "./PathwayValueTiles";
+import { PATHWAY_RESOURCE_ROUTES, PATHWAY_ROUTES } from "../pathwayRoutes";
 
-const missionValues = ["Guidance", "Access", "Stability", "Opportunity"];
+const missionValues: PathwayValueTile[] = [
+  {
+    title: "Guidance",
+    summary:
+      "A mentor walks with you from the first conversation onward — you are never handed a list and left to figure it out.",
+    points: [
+      "A one-on-one interview to understand your goals and challenges",
+      "An optional vocational assessment built around your interests",
+      "Orientation into the path you choose",
+    ],
+    linkLabel: "See how it works",
+    href: PATHWAY_ROUTES.howItWorks,
+  },
+  {
+    title: "Access",
+    summary:
+      "Education should be a right, not a privilege. We help you reach the routes that are actually affordable.",
+    points: [
+      "Community college and two-year to four-year transfer routes",
+      "Scholarships, tuition support, and online programs",
+      "Trade school and apprenticeship pathways",
+    ],
+    linkLabel: "Explore programs",
+    href: PATHWAY_ROUTES.programs,
+  },
+  {
+    title: "Stability",
+    summary:
+      "The practical side of moving forward — the parts nobody explains before you need them.",
+    points: [
+      "Housing help and first-apartment guidance",
+      "Understanding bills, budgeting, and new expenses",
+      "Jobs and networks that fit around school",
+    ],
+    linkLabel: "Find housing support",
+    href: PATHWAY_RESOURCE_ROUTES.housing,
+  },
+  {
+    title: "Opportunity",
+    summary:
+      "You cannot chase something if you do not know what you are chasing. We help you see a career before you commit to it.",
+    points: [
+      "Career exploration with people who work in the field",
+      "Internships and experience that raise your starting pay",
+      "Military branch, job, and benefit guidance",
+    ],
+    linkLabel: "See the pathways",
+    href: PATHWAY_ROUTES.programs,
+  },
+];
 
 const sectionStyles = `
   .pathway-mission-layout {
@@ -15,39 +66,13 @@ const sectionStyles = `
     gap: var(--space-5);
   }
 
-  .pathway-mission-values {
-    display: grid;
-    gap: 0.9rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .pathway-mission-value {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 5.5rem;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(170, 191, 213, 0.5);
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.98) 0%,
-      rgba(235, 242, 250, 0.95) 100%
-    );
-    box-shadow: var(--shadow-card);
-    color: var(--color-heading);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: center;
-  }
 
   .pathway-mission-note {
     padding: 1.1rem 1.2rem;
     border-radius: var(--radius-md);
-    border: 1px solid rgba(170, 191, 213, 0.48);
-    background: rgba(220, 234, 251, 0.42);
+    border: 1px solid rgba(213, 218, 222, 0.48);
+    background: rgba(240, 242, 244, 0.42);
   }
 
   .pathway-mission-note-text {
@@ -64,11 +89,6 @@ const sectionStyles = `
     }
   }
 
-  @media (max-width: 560px) {
-    .pathway-mission-values {
-      grid-template-columns: 1fr;
-    }
-  }
 `;
 
 export function PathwayMissionSection() {
@@ -92,13 +112,7 @@ export function PathwayMissionSection() {
           </div>
 
           <div className="pathway-mission-side">
-            <div className="pathway-mission-values" aria-label="Pathway values">
-              {missionValues.map((value) => (
-                <div key={value} className="pathway-mission-value">
-                  {value}
-                </div>
-              ))}
-            </div>
+            <PathwayValueTiles label="Pathway values" tiles={missionValues} />
 
             <div className="pathway-mission-note">
               <p className="pathway-mission-note-text">

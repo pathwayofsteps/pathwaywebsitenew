@@ -24,11 +24,11 @@ const sectionStyles = `
     min-height: 15.5rem;
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.98) 0%,
-      rgba(244, 248, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
     color: inherit;
@@ -42,35 +42,27 @@ const sectionStyles = `
     inset: 0 auto auto 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(
-      90deg,
-      rgba(31, 102, 191, 0.18) 0%,
-      rgba(31, 102, 191, 0.04) 100%
-    );
+    background: var(--color-primary);
   }
 
   .pathway-quick-link-card:hover,
   .pathway-quick-link-card:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 20px 40px rgba(16, 45, 74, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 58, 93, 0.12);
   }
 
   .pathway-quick-link-card-featured {
-    border-color: rgba(117, 156, 198, 0.56);
+    border-color: rgba(154, 165, 173, 0.56);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(232, 241, 251, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
-    box-shadow: 0 22px 42px rgba(31, 102, 191, 0.12);
+    box-shadow: 0 22px 42px rgba(0, 113, 188, 0.12);
   }
 
   .pathway-quick-link-card-featured::before {
-    background: linear-gradient(
-      90deg,
-      rgba(31, 102, 191, 0.78) 0%,
-      rgba(99, 161, 234, 0.34) 100%
-    );
+    background: var(--color-accent);
   }
 
   .pathway-quick-link-stack {
@@ -96,15 +88,15 @@ const sectionStyles = `
     width: 3.25rem;
     height: 3.25rem;
     flex: 0 0 auto;
-    border-radius: 1rem;
-    border: 1px solid rgba(170, 191, 213, 0.42);
-    background: rgba(235, 242, 250, 0.9);
-    color: var(--color-primary-hover);
+    border-radius: 0;
+    border: 0;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
   }
 
   .pathway-quick-link-card-featured .pathway-quick-link-icon {
-    background: rgba(220, 234, 251, 0.98);
-    border-color: rgba(117, 156, 198, 0.58);
+    background: var(--color-primary);
+    color: #ffffff;
   }
 
   .pathway-quick-link-priority {
@@ -113,9 +105,12 @@ const sectionStyles = `
     min-height: 1.9rem;
     padding: 0.3rem 0.7rem;
     border-radius: var(--radius-pill);
-    background: rgba(220, 234, 251, 0.95);
-    color: var(--color-primary-hover);
-    font-size: 0.78rem;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: 0.01em;
     white-space: nowrap;

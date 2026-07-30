@@ -91,23 +91,23 @@ const sectionStyles = `
     gap: var(--space-5);
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.99) 0%,
-      rgba(240, 246, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
   }
 
   .pathway-training-group-featured {
-    border-color: rgba(117, 156, 198, 0.58);
+    border-color: rgba(154, 165, 173, 0.58);
     background: linear-gradient(
       180deg,
-      rgba(236, 244, 252, 0.99) 0%,
+      rgba(255, 255, 255, 0.99) 0%,
       rgba(255, 255, 255, 0.99) 100%
     );
-    box-shadow: 0 22px 42px rgba(31, 102, 191, 0.1);
+    box-shadow: 0 22px 42px rgba(0, 113, 188, 0.1);
   }
 
   .pathway-training-group-head {
@@ -139,7 +139,7 @@ const sectionStyles = `
     gap: var(--space-4);
     padding: 1rem;
     border-radius: calc(var(--radius-md) - 6px);
-    border: 1px solid rgba(170, 191, 213, 0.44);
+    border: 1px solid rgba(213, 218, 222, 0.44);
     background: rgba(255, 255, 255, 0.94);
   }
 

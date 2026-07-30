@@ -9,10 +9,10 @@ const sectionStyles = `
   .pathway-reassurance-panel {
     padding: clamp(1.5rem, 4vw, 2.5rem);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(170, 191, 213, 0.5);
+    border: 1px solid rgba(213, 218, 222, 0.5);
     background: linear-gradient(
       180deg,
-      rgba(239, 246, 253, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 0%,
       rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);

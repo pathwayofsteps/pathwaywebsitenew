@@ -1,3 +1,6 @@
+import { ActionButton } from "./PathwayDesignFoundation";
+import { PATHWAY_ROUTES } from "../pathwayRoutes";
+
 type ProcessStep = {
   title: string;
   description: string;
@@ -44,11 +47,11 @@ const sectionStyles = `
     min-height: 15rem;
     padding: var(--space-6);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(215, 227, 239, 0.95);
+    border: 1px solid rgba(213, 218, 222, 0.95);
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.98) 0%,
-      rgba(239, 245, 252, 0.98) 100%
+      rgba(255, 255, 255, 0.98) 100%
     );
     box-shadow: var(--shadow-card);
     overflow: hidden;
@@ -60,17 +63,13 @@ const sectionStyles = `
     inset: 0 auto auto 0;
     width: 100%;
     height: 4px;
-    background: linear-gradient(
-      90deg,
-      rgba(31, 102, 191, 0.64) 0%,
-      rgba(99, 161, 234, 0.14) 100%
-    );
+    background: var(--color-primary);
   }
 
   .pathway-process-step:hover,
   .pathway-process-step:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 20px 40px rgba(16, 45, 74, 0.12);
+    box-shadow: 0 20px 40px rgba(0, 58, 93, 0.12);
   }
 
   .pathway-process-number {
@@ -80,9 +79,9 @@ const sectionStyles = `
     width: 3.2rem;
     height: 3.2rem;
     border-radius: 999px;
-    background: rgba(220, 234, 251, 0.96);
-    border: 1px solid rgba(117, 156, 198, 0.46);
-    color: var(--color-primary-hover);
+    background: var(--color-primary);
+    border: 0;
+    color: #ffffff;
     font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 700;
@@ -125,14 +124,19 @@ export function PathwayHowItWorksSection() {
       <style>{sectionStyles}</style>
 
       <div className="section-panel stack-lg">
-        <div className="stack-sm max-readable">
-          <h2 id="pathway-how-it-works-title" className="heading-lg">
-            How Pathway Works
-          </h2>
-          <p className="body-md">
-            You do not need to have everything figured out. We help you take
-            the next step, one step at a time.
-          </p>
+        <div className="stack-md max-readable">
+          <div className="stack-sm">
+            <h2 id="pathway-how-it-works-title" className="heading-lg">
+              How Pathway Works
+            </h2>
+            <p className="body-md">
+              You do not need to have everything figured out. We help you take
+              the next step, one step at a time.
+            </p>
+          </div>
+          <ActionButton href={PATHWAY_ROUTES.howItWorks} variant="secondary">
+            See the full journey
+          </ActionButton>
         </div>
 
         <ol className="pathway-process-grid">
